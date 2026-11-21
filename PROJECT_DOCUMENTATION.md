@@ -1,4 +1,5 @@
 # DISCRETE STRUCTURES 2 — PROJECT DOCUMENTATION
+**University:** Polytechnic University of the Philippines (PUP)  
 **Course:** Discrete Structures 2 (Project-Based Learning — 100 Points)  
 **General Theme:** Algorithmic Solutions to Real-World Problems Using Discrete Mathematics  
 **Group Members:** Sydney, Edizon, Ashley, Edgel, Krylle
@@ -6,16 +7,16 @@
 ---
 
 ## 1. Project Title
-**Allowance Savings Tracker with Proven Growth: A Discrete Mathematics Approach to Student Allowance Budgeting and Step-Up Savings**
+**IskoSave: PUP Allowance Savings Tracker with Proven Growth — A Discrete Mathematics Approach to Student Allowance Budgeting and Step-Up Savings**
 
 ---
 
 ## 2. Project Overview
-For our Discrete Structures 2 project, we developed the **Allowance Savings Tracker with Proven Growth**, a simple, user-friendly web application that solves a practical student financial challenge using four foundational Discrete Mathematics concepts:
+For our Discrete Structures 2 project at the **Polytechnic University of the Philippines (PUP)**, we developed **IskoSave: PUP Allowance Savings Tracker with Proven Growth**, a simple, user-friendly web application that solves a practical financial challenge faced by PUP students (*Iskolar ng Bayan*) using four foundational Discrete Mathematics concepts:
 1. **Recursive Definitions** (step-by-step accumulation of daily allowance savings)
 2. **Mathematical Induction** (proving and verifying the closed-form summation formula against the recursive output)
-3. **Fundamental Counting Principle** (evaluating all daily `Meal × Drink × Transport` budget combinations)
-4. **Permutations and Combinations** (calculating flexible `r`-day saving schedules out of `n` school days)
+3. **Fundamental Counting Principle** (evaluating all daily PUP `Meal × Drink × Commute` budget combinations such as Teresa St. FEWA, Lagoon Silog, Palamig, Stop & Shop Jeepney, and LRT-2 Pureza)
+4. **Permutations and Combinations** (calculating flexible `r`-day saving schedules out of `n` campus days)
 
 ---
 

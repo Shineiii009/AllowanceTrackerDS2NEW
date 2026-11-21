@@ -11,23 +11,23 @@
  * ============================================================================
  */
 
-// Default editable daily budget items for the Fundamental Counting Principle tool
+// Default editable daily budget items for the Fundamental Counting Principle tool (PUP Sta. Mesa Iskolar Context)
 let studentMeals = [
-  { name: 'Student Canteen Rice Meal', cost: 50 },
-  { name: 'Karinderya Silog Meal', cost: 65 },
-  { name: 'Fast Food Value Meal', cost: 85 }
+  { name: 'Teresa St. FEWA (Footlong Egg Wrap)', cost: 50 },
+  { name: 'Lagoon / Linear Park Student Silog', cost: 65 },
+  { name: 'Pureza / Teresa Budget Fast Food Meal', cost: 85 }
 ];
 
 let studentDrinks = [
   { name: 'Refillable Tumbler Water', cost: 0 },
-  { name: 'Canteen Gulaman / Juice', cost: 20 },
-  { name: 'Iced Coffee / Milk Tea', cost: 45 }
+  { name: 'Lagoon Palamig / Buko Juice', cost: 20 },
+  { name: 'Teresa Street Iced Coffee / Milk Tea', cost: 45 }
 ];
 
 let studentTransports = [
-  { name: 'Walk to Campus', cost: 0 },
-  { name: 'Student Jeepney Fare (Roundtrip)', cost: 26 },
-  { name: 'Tricycle / Ride Share', cost: 50 }
+  { name: 'Walk from Dorm / Teresa St.', cost: 0 },
+  { name: 'Stop & Shop / Punta Jeepney (Roundtrip)', cost: 26 },
+  { name: 'LRT-2 Pureza + Tricycle (Roundtrip)', cost: 50 }
 ];
 
 /**

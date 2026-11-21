@@ -1,6 +1,8 @@
-# Allowance Savings Tracker with Proven Growth 🎓💰
-**Discrete Structures 2 — Project-Based Learning (100 Points)**  
+# IskoSave: PUP Allowance Savings Tracker with Proven Growth 🎓💰
+**Polytechnic University of the Philippines (PUP) — Discrete Structures 2 Project (100 Points)**  
 **Team Members:** Sydney, Edizon, Ashley, Edgel, Krylle
+
+> 📖 **NEW:** Read our complete step-by-step simple guide and fulfilling Agile Sprint Prompts in [**`AGILE_SPRINT_AND_PROMPTS_GUIDE.md`**](AGILE_SPRINT_AND_PROMPTS_GUIDE.md) and our 15-section final report in [**`PROJECT_DOCUMENTATION.md`**](PROJECT_DOCUMENTATION.md)!
 
 ---
 

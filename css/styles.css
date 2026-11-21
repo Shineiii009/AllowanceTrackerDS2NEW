@@ -5,13 +5,14 @@
  * ============================================================================ */
 
 :root {
-  --bg-page: #f4f7fb;
+  --bg-page: #f8f5f5;
   --bg-card: #ffffff;
   --text-main: #1e293b;
   --text-muted: #64748b;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-light: #eff6ff;
+  --primary: #800000;
+  --primary-hover: #600000;
+  --primary-light: #fef2f2;
+  --pup-gold: #eab308;
   --accent-green: #059669;
   --accent-green-bg: #ecfdf5;
   --accent-amber: #d97706;
@@ -20,7 +21,7 @@
   --danger-bg: #fef2f2;
   --border: #e2e8f0;
   --radius: 12px;
-  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 14px rgba(128, 0, 0, 0.06);
 }
 
 * {
@@ -45,11 +46,12 @@ body {
 
 /* Header & Hero (Minimum UI Req #1 & #2: System Title & Problem Description) */
 .hero-header {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #5a0000 0%, #800000 65%, #991b1b 100%);
   color: #ffffff;
   padding: 36px 0 32px;
   margin-bottom: 28px;
-  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.18);
+  border-bottom: 4px solid var(--pup-gold);
+  box-shadow: 0 4px 20px rgba(128, 0, 0, 0.22);
 }
 
 .badge-row {
@@ -60,10 +62,11 @@ body {
 }
 
 .course-badge {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: rgba(234, 179, 8, 0.22);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  color: #fef08a;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 4px 12px;
   border-radius: 999px;
   letter-spacing: 0.03em;
@@ -77,7 +80,7 @@ body {
 
 .problem-box {
   background: rgba(255, 255, 255, 0.12);
-  border-left: 4px solid #60a5fa;
+  border-left: 4px solid var(--pup-gold);
   padding: 14px 18px;
   border-radius: 8px;
   font-size: 0.95rem;
