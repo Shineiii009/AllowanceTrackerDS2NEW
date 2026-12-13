@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/engines';
 import { formatPeso, readNumber } from '../lib/format';
-import { Field } from './ui';
+import { Field, Fold, Screen } from './ui';
 
 function copyList(list) {
   return list.map((item) => ({ ...item }));
@@ -105,18 +105,13 @@ export function BudgetPlanner() {
     : [];
 
   return (
-    <section className="section" id="budget">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Budget Planner</p>
-          <h2>Daily routines by the counting principle</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            From every meal, drink, and commute you might pick today, how many routines leave enough of the allowance to hit a savings goal?
-          </p>
-        </header>
-        <div className="tool">
-          <form
+    <Screen
+      id="budget"
+      kicker="Start here"
+      title="Budget Planner"
+      problem="Count every meal, drink, and commute, then see how many stay inside today’s savings cap."
+    >
+      <form
             onSubmit={(event) => {
               event.preventDefault();
               execute(currentLists());
@@ -161,8 +156,8 @@ export function BudgetPlanner() {
             {formError ? <p className="error" role="alert">{formError}</p> : null}
 
             <div className="actions">
-              <button type="submit" className="btn btn-primary" data-pulse id="btn-exec-fcp">
-                Execute Counting Principle Algorithm (m × d × t)
+              <button type="submit" className="btn btn-primary btn-go" id="btn-exec-fcp">
+                Execute
               </button>
               <button type="button" className="btn btn-ghost" onClick={resetOptions}>Reset campus options</button>
             </div>
@@ -188,6 +183,7 @@ export function BudgetPlanner() {
                   <p className="stat-note" data-testid="fcp-cap">Max spend {formatPeso(result.maxSpendBudget)}</p>
                 </div>
               </div>
+              <Fold title="All routines">
               <div className="filter-row" role="group" aria-label="Filter routines">
                 {[
                   ['all', 'All'],
@@ -228,19 +224,18 @@ export function BudgetPlanner() {
                   </tbody>
                 </table>
               </div>
+              </Fold>
             </div>
           ) : null}
 
-          <div className="explanation">
-            <h3>Explanation</h3>
+          <Fold title="Explanation">
+            <h2>Explanation</h2>
             <p>
               By the fundamental counting principle, m meal choices, d drinks, and t commutes make m × d × t routines. A routine meets the goal when its cost is at most allowance − target savings.
             </p>
             {result ? <p className="formula"><code>{result.fcpFormulaText}</code></p> : null}
-          </div>
-        </div>
-      </div>
-    </section>
+          </Fold>
+    </Screen>
   );
 }
 

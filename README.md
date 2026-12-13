@@ -40,15 +40,15 @@ That runs the algorithm checks in `tests/algorithms.test.js` (the five rubric ca
 
 Double-clicking `index.html` no longer starts the app. The page is bundled as modules, and browsers block those from a `file://` URL. Use one of the commands above.
 
-Enter allowance values and press the **Execute** buttons. Results are computed when you do that. They are not stored answers.
+The app is separate screens, not one long page. Use the sidebar (or the bottom bar on a phone). Links are hash routes such as `#/savings`, so the back button works on the preview server too.
+
+Enter allowance values and press **Execute**. Results are computed when you do that. They are not stored answers.
 
 ### Stack
 
-The page uses **Vite + React**, **Radix UI** (tooltips, tabs, and dialogs), **Lucide** icons, and **GSAP** with ScrollTrigger. Radix only ships as React components, so this was the smallest way to use it without rewriting the math.
+The page uses **Vite + React**, **Radix UI** (tooltips, tabs, and dialogs), and **Lucide** icons. Radix only ships as React components, so this was the smallest way to use it without rewriting the math. Each tool is its own screen (`#/savings`, `#/budget`, and so on).
 
 `js/recursion_induction.js`, `js/combinatorics.js`, and `js/test_cases.js` are imported unchanged. React only displays what those functions return.
-
-A 3D scene was not added. A spinning object would not make the induction proof, the 27 routines, or the test table any clearer, and WebGL is extra weight on a class laptop. The hero is an SVG chart of the live day-0-to-5 trace. If the browser asks for reduced motion, the counters and scroll effects stay still and the final numbers show immediately.
 
 ### Also on the page
 

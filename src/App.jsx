@@ -1,13 +1,7 @@
-import { useRef, useState } from 'react';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { NAV_IDS } from './navItems';
-import { useActiveSection, usePageMotion } from './lib/motion';
-import { loadJSON, saveJSON } from './lib/storage';
-import { Nav } from './components/Nav';
-import { Hero } from './components/Hero';
-import { Features } from './components/Features';
-import { HowItWorks } from './components/HowItWorks';
-import { Education } from './components/Education';
+import { useRoute } from './lib/route';
+import { Dock, Sidebar } from './components/Nav';
+import { Home } from './components/Home';
 import { SavingsCalculator } from './components/SavingsCalculator';
 import { BudgetPlanner } from './components/BudgetPlanner';
 import { SavingSchedule } from './components/SavingSchedule';
@@ -15,57 +9,34 @@ import { Verification } from './components/Verification';
 import { GoalTracker } from './components/GoalTracker';
 import { Expenses } from './components/Expenses';
 import { Challenges } from './components/Challenges';
-import { FinalCta, Footer } from './components/FinalCta';
 
-function Banner() {
-  const [visible, setVisible] = useState(() => loadJSON('guide-seen', false) !== true);
-  if (!visible) return null;
-  return (
-    <div className="banner" role="note">
-      <div className="wrap banner-inner">
-        <p>Goal tracker, expenses, and challenges start empty. They save in this browser only.</p>
-        <a href="#goals">Set a goal</a>
-        <button
-          type="button"
-          onClick={() => {
-            saveJSON('guide-seen', true);
-            setVisible(false);
-          }}
-        >
-          Dismiss
-        </button>
-      </div>
-    </div>
-  );
-}
+const VIEWS = {
+  home: Home,
+  savings: SavingsCalculator,
+  budget: BudgetPlanner,
+  schedule: SavingSchedule,
+  verification: Verification,
+  goals: GoalTracker,
+  expenses: Expenses,
+  challenges: Challenges,
+};
 
 export default function App() {
-  const active = useActiveSection(NAV_IDS);
-  const mainRef = useRef(null);
-  usePageMotion(mainRef);
+  const route = useRoute();
+  const View = VIEWS[route] || Home;
 
   return (
     <Tooltip.Provider delayDuration={200}>
       <a className="skip" href="#main">Skip to content</a>
-      <Nav active={active} />
-      <Banner />
-      <main id="main" ref={mainRef}>
-        <div id="home">
-          <Hero />
-          <Features />
-          <HowItWorks />
-          <Education />
+      <div className="shell">
+        <Sidebar active={route} />
+        <div className="stage">
+          <main id="main">
+            <View />
+          </main>
         </div>
-        <SavingsCalculator />
-        <BudgetPlanner />
-        <SavingSchedule />
-        <Verification />
-        <GoalTracker />
-        <Expenses />
-        <Challenges />
-        <FinalCta />
-      </main>
-      <Footer />
+        <Dock active={route} />
+      </div>
     </Tooltip.Provider>
   );
 }

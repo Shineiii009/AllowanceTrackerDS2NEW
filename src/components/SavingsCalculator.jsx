@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/engines';
 import { formatPeso, readNumber } from '../lib/format';
-import { Field } from './ui';
+import { Field, Fold, Screen } from './ui';
 
 const DEFAULTS = { initial: '100', base: '20', step: '5', days: '5' };
 
@@ -59,18 +59,13 @@ export function SavingsCalculator() {
   const proof = result?.proofDetails;
 
   return (
-    <section className="section" id="savings">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Savings Calculator</p>
-          <h2>Step-up savings and induction proof</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            If you save a base amount B each day and add a step of d pesos on day n, how large is the total after n days, and does the closed form match the recursive trace?
-          </p>
-        </header>
-        <div className="tool">
-          <div className="tool-grid">
+    <Screen
+      id="savings"
+      kicker="Start here"
+      title="Savings Calculator"
+      problem="Save a base amount each day, add a little more on day n, and check that the shortcut matches the day-by-day total."
+    >
+      <div className="work">
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -100,8 +95,8 @@ export function SavingsCalculator() {
                 </div>
               </fieldset>
               <div className="actions">
-                <button type="submit" className="btn btn-primary" data-pulse id="btn-exec-recursion">
-                  Execute Recursive &amp; Induction Algorithm
+                <button type="submit" className="btn btn-primary btn-go" id="btn-exec-recursion">
+                  Execute
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={() => apply(DEFAULTS)}>
                   Preset: 5-day week
@@ -139,6 +134,29 @@ export function SavingsCalculator() {
                       ? '✓ PROVEN EQUAL: Recursive Output === Mathematical Induction Formula'
                       : '✗ Mismatch Detected'}
                   </p>
+                </div>
+              ) : null}
+              <Fold title="Explanation, formula, and day-by-day trace">
+                <h2>Explanation</h2>
+                <p>
+                  S(0) = S₀. For n ≥ 1, S(n) = S(n − 1) + (B + d·n). Induction proves S(n) = S₀ + nB + d·n(n+1)/2 for every whole number n ≥ 0.
+                </p>
+                {result && proof ? (
+                  <div className="formula" data-testid="rec-explanation">
+                    <p>
+                      <strong>Substitution.</strong> n = {result.inputs.n}, S₀ = {result.inputs.initialSavings}, B = {result.inputs.baseDaily}, d = {result.inputs.dailyIncrement}.
+                    </p>
+                    <p>
+                      <code>
+                        S({result.inputs.n}) = {result.inputs.initialSavings} + {proof.baseContribution} + {result.inputs.dailyIncrement} × {proof.triangularNumber} = {formatPeso(result.inductionTotal)}
+                      </code>
+                    </p>
+                    <p>
+                      <strong>Inductive step.</strong> At k = {proof.inductiveCheckK}, S(k) = {formatPeso(proof.sk)}. Adding the next deposit {formatPeso(proof.nextDeposit)} gives {formatPeso(proof.skPlus1FromHypothesis)}, which matches the closed form S({proof.inductiveCheckK + 1}) = {formatPeso(proof.skPlus1FromClosedForm)}.
+                    </p>
+                  </div>
+                ) : null}
+                {result ? (
                   <div className="table-scroll">
                     <table>
                       <caption>Day-by-day recursive trace, from the base case to day n</caption>
@@ -168,34 +186,10 @@ export function SavingsCalculator() {
                       </tbody>
                     </table>
                   </div>
-                </div>
-              ) : null}
-
-              <div className="explanation">
-                <h3>Explanation</h3>
-                <p>
-                  S(0) = S₀. For n ≥ 1, S(n) = S(n − 1) + (B + d·n). Mathematical induction proves S(n) = S₀ + nB + d·n(n+1)/2 for every whole number n ≥ 0.
-                </p>
-                {result && proof ? (
-                  <div className="formula" data-testid="rec-explanation">
-                    <p>
-                      <strong>Substitution.</strong> n = {result.inputs.n}, S₀ = {result.inputs.initialSavings}, B = {result.inputs.baseDaily}, d = {result.inputs.dailyIncrement}.
-                    </p>
-                    <p>
-                      <code>
-                        S({result.inputs.n}) = {result.inputs.initialSavings} + {proof.baseContribution} + {result.inputs.dailyIncrement} × {proof.triangularNumber} = {formatPeso(result.inductionTotal)}
-                      </code>
-                    </p>
-                    <p>
-                      <strong>Inductive step.</strong> At k = {proof.inductiveCheckK}, S(k) = {formatPeso(proof.sk)}. Adding the next deposit {formatPeso(proof.nextDeposit)} gives {formatPeso(proof.skPlus1FromHypothesis)}, which matches the closed form S({proof.inductiveCheckK + 1}) = {formatPeso(proof.skPlus1FromClosedForm)}.
-                    </p>
-                  </div>
                 ) : null}
-              </div>
+              </Fold>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </Screen>
   );
 }

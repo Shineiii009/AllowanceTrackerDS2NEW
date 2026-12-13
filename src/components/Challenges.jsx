@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { api } from '../lib/engines';
 import { loadJSON, removeJSON, saveJSON } from '../lib/storage';
+import { Fold, Screen } from './ui';
 
 function loadProgress() {
   const base = api.literacy.emptyProgress();
@@ -58,17 +59,12 @@ export function Challenges() {
   const earnedSet = new Set(earned);
 
   return (
-    <section className="section" id="challenges">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Challenges</p>
-          <h2>Financial literacy challenges and rewards</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            Can you answer a savings question whose result is computed by the same algorithms as the calculators? XP, badges, and the streak change only when you do.
-          </p>
-        </header>
-        <div className="tool">
+    <Screen
+      id="challenges"
+      kicker="More tools"
+      title="Challenges"
+      problem="Answer a savings question. The correct value is computed by the same algorithms as the calculators. XP changes only when you get it right."
+    >
           <div className="stat-row">
             <div className="stat">
               <p className="stat-label">XP</p>
@@ -156,15 +152,13 @@ export function Challenges() {
             </Dialog.Portal>
           </Dialog.Root>
 
-          <div className="explanation">
-            <h3>Explanation</h3>
-            <p>
-              Each prompt is built by calling the recursion or counting module. Your input is compared with that result. A daily challenge completed today will not grant XP again until the date changes. The streak increases only when today’s challenge is newly correct and yesterday’s challenge was correct too.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <Fold title="Explanation">
+        <h2>Explanation</h2>
+        <p>
+          Each prompt is built by calling the recursion or counting module. Your input is compared with that result. Today’s challenge will not grant XP again until the date changes. The streak grows only when today’s answer is newly correct and yesterday’s was correct too.
+        </p>
+      </Fold>
+    </Screen>
   );
 }
 
@@ -235,7 +229,7 @@ function QuestionCard({ question, progress, onAnswer, testId, kicker }) {
           </div>
         )}
         <div className="actions">
-          <button type="submit" className="btn btn-primary" data-pulse disabled={done}>
+          <button type="submit" className="btn btn-primary" disabled={done}>
             {done ? 'Completed' : 'Check answer'}
           </button>
         </div>

@@ -1,12 +1,14 @@
-export const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'savings', label: 'Savings Calculator' },
-  { id: 'budget', label: 'Budget Planner' },
-  { id: 'schedule', label: 'Saving Schedule' },
-  { id: 'verification', label: 'Verification' },
-  { id: 'goals', label: 'Goal Tracker' },
-  { id: 'expenses', label: 'Expenses' },
-  { id: 'challenges', label: 'Challenges' },
+export const COURSE = [
+  { id: 'savings', label: 'Savings Calculator', href: '#/savings', short: 'Savings' },
+  { id: 'budget', label: 'Budget Planner', href: '#/budget', short: 'Budget' },
+  { id: 'schedule', label: 'Saving Schedule', href: '#/schedule', short: 'Schedule' },
+  { id: 'verification', label: 'Verification', href: '#/verification', short: 'Tests' },
 ];
 
-export const NAV_IDS = NAV.map((item) => item.id);
+export const EXTRA = [
+  { id: 'goals', label: 'Goal Tracker', href: '#/goals', short: 'Goals' },
+  { id: 'expenses', label: 'Expenses', href: '#/expenses', short: 'Expenses' },
+  { id: 'challenges', label: 'Challenges', href: '#/challenges', short: 'Challenges' },
+];
+
+export const HOME = { id: 'home', label: 'Home', href: '#/', short: 'Home' };

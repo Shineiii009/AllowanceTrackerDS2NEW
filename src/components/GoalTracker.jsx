@@ -1,11 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
-import gsap from 'gsap';
 import { api } from '../lib/engines';
 import { formatPeso, formatPct, readNumber } from '../lib/format';
 import { loadJSON, removeJSON, saveJSON } from '../lib/storage';
-import { useReducedMotion } from '../lib/motion';
-import { Field } from './ui';
+import { Field, Fold, Screen } from './ui';
 
 const EMPTY = {
   target: '',
@@ -67,7 +65,6 @@ export function GoalTracker() {
   const [started, setStarted] = useState(Boolean(stored));
   const [result, setResult] = useState(() => (stored ? projectFrom(stored) : null));
   const [note, setNote] = useState('');
-  const reduced = useReducedMotion();
 
   function commit(next, persist) {
     setFields(next);
@@ -98,18 +95,13 @@ export function GoalTracker() {
   }
 
   return (
-    <section className="section" id="goals">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Goal Tracker</p>
-          <h2>Savings goal tracker and projection</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            How many deposits until you hit a target, and is a flat amount faster or slower than the step-up series S(n) = S₀ + nB + d·n(n+1)/2?
-          </p>
-        </header>
-        <div className="tool">
-          <div className="tool-grid">
+    <Screen
+      id="goals"
+      kicker="More tools"
+      title="Goal Tracker"
+      problem="How many deposits until you hit a target, and is a flat amount faster or slower than the step-up series?"
+    >
+      <div className="work">
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -147,8 +139,8 @@ export function GoalTracker() {
                 </div>
               </fieldset>
               <div className="actions">
-                <button type="submit" className="btn btn-primary" data-pulse>
-                  Execute projection
+                <button type="submit" className="btn btn-primary btn-go">
+                  Execute
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={() => commit(EXAMPLE, true)}>
                   Load the class example
@@ -171,23 +163,21 @@ export function GoalTracker() {
               ) : null}
               {result && !result.ok ? <p className="error" role="alert">{result.error}</p> : null}
               {result?.ok ? (
-                <GoalResult result={result} reduced={reduced} />
+                <GoalResult result={result} />
               ) : null}
             </div>
           </div>
-          <div className="explanation">
-            <h3>Explanation</h3>
-            <p>
-              Flat deposits are an arithmetic sequence with common difference 0, so the total is S₀ + nB. Step-up deposits are B + d, B + 2d, … which sum to nB + d·n(n+1)/2. Both totals are computed with the closed form from the induction module. When the horizon is 365 periods or fewer, that module also runs the recursive trace and checks that the two totals match.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <Fold title="Explanation">
+        <h2>Explanation</h2>
+        <p>
+          A flat deposit is S₀ + nB. A step-up deposit on day n is B + d·n, and those deposits sum to nB + d·n(n+1)/2. Both totals use the closed form from the induction module. Up to 365 periods, that module also runs the recursive trace and checks that the two totals match.
+        </p>
+      </Fold>
+    </Screen>
   );
 }
 
-function GoalResult({ result, reduced }) {
+function GoalResult({ result }) {
   const flatWhen = finishDate(result.flat);
   const stepWhen = result.step ? finishDate(result.step) : null;
   return (
@@ -215,7 +205,7 @@ function GoalResult({ result, reduced }) {
           <StrategyStat title="Step-up" strategy={result.step} when={stepWhen} testId="goal-step-periods" />
         ) : null}
       </div>
-      <SeriesChart flat={result.flat} step={result.step} reduced={reduced} />
+      <SeriesChart flat={result.flat} step={result.step} />
     </div>
   );
 }
@@ -243,30 +233,11 @@ function StrategyStat({ title, strategy, when, testId }) {
   );
 }
 
-function SeriesChart({ flat, step, reduced }) {
-  const ref = useRef(null);
+function SeriesChart({ flat, step }) {
   const lines = [
     flat?.reachable ? { name: 'Flat', color: '#1c1916', points: flat.series } : null,
     step?.reachable ? { name: 'Step-up', color: '#6f2232', points: step.series } : null,
   ].filter(Boolean);
-  const signature = JSON.stringify(lines.map((line) => line.points));
-
-  useLayoutEffect(() => {
-    const paths = ref.current ? [...ref.current.querySelectorAll('path')] : [];
-    const tweens = [];
-    paths.forEach((path) => {
-      const length = path.getTotalLength();
-      if (reduced || length === 0) {
-        path.style.strokeDasharray = 'none';
-        path.style.strokeDashoffset = '0';
-        return;
-      }
-      path.style.strokeDasharray = `${length}`;
-      path.style.strokeDashoffset = `${length}`;
-      tweens.push(gsap.to(path, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' }));
-    });
-    return () => tweens.forEach((tween) => tween.kill());
-  }, [reduced, signature]);
 
   if (lines.length === 0) return null;
   const width = 640;
@@ -284,7 +255,7 @@ function SeriesChart({ flat, step, reduced }) {
 
   return (
     <div className="series">
-      <svg ref={ref} className="chart" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <svg className="chart" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
         {lines.map((line) => {
           const coords = line.points.map(place);
           const d = coords.map(([x, y], index) => `${index === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');

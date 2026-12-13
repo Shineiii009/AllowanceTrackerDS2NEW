@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/engines';
 import { formatInt, readNumber } from '../lib/format';
-import { Field } from './ui';
+import { Field, Fold, Screen } from './ui';
 
 function ordersOf(items) {
   if (items.length <= 1) return [items];
@@ -49,18 +49,13 @@ export function SavingSchedule() {
   const factorialR = result && result.r <= 10 ? api.combinatorics.factorial(result.r) : null;
 
   return (
-    <section className="section" id="schedule">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Saving Schedule</p>
-          <h2>Choose r saving days out of n</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            If you only need to save on r of n school days, how many schedules can you choose, and how many are there when the order of those days is a ranking?
-          </p>
-        </header>
-        <div className="tool">
-          <div className="tool-grid">
+    <Screen
+      id="schedule"
+      kicker="Start here"
+      title="Saving Schedule"
+      problem="If you only save on r of n school days, how many schedules are there, and how many more appear when the order of those days matters?"
+    >
+      <div className="work">
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -84,8 +79,8 @@ export function SavingSchedule() {
                 </div>
               </fieldset>
               <div className="actions">
-                <button type="submit" className="btn btn-primary" data-pulse id="btn-exec-comb">
-                  Execute Combination C(n, r) &amp; Permutation P(n, r)
+                <button type="submit" className="btn btn-primary btn-go" id="btn-exec-comb">
+                  Execute
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={() => { setN('5'); setR('3'); execute('5', '3'); }}>
                   Preset: C(5, 3)
@@ -124,26 +119,25 @@ export function SavingSchedule() {
                     </>
                   ) : null}
                   {result.r === 0 ? <p className="sample-title">r = 0 leaves one empty set.</p> : null}
-                  {orders.length > 0 ? (
-                    <>
-                      <p className="sample-title">
-                        The set {`{ ${samples[0].join(', ')} }`} written in every order. These {orders.length} lines are {result.r}!, not the full P({result.n}, {result.r}).
-                      </p>
-                      <div className="chips">
-                        {orders.map((order) => (
-                          <span className="chip chip-ordered" key={order.join('>')}>{order.join(' → ')}</span>
-                        ))}
-                      </div>
-                    </>
-                  ) : null}
                 </div>
               ) : null}
-
-              <div className="explanation">
-                <h3>Explanation</h3>
+              <Fold title="Explanation: unordered sets versus ordered tiers">
+                <h2>Explanation</h2>
                 <p>
                   A combination is a subset: Monday, Wednesday, Friday is the same schedule as Friday, Wednesday, Monday. A permutation assigns those days to distinct tiers, so the order is a different plan. P(n, r) = C(n, r) × r! when both are defined.
                 </p>
+                {orders.length > 0 ? (
+                  <>
+                    <p className="sample-title">
+                      The set {`{ ${samples[0].join(', ')} }`} written in every order. These {orders.length} lines are {result.r}!, not the full P({result.n}, {result.r}).
+                    </p>
+                    <div className="chips">
+                      {orders.map((order) => (
+                        <span className="chip chip-ordered" key={order.join('>')}>{order.join(' → ')}</span>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
                 {result ? (
                   <div className="formula" data-testid="comb-formula">
                     <p><code>{result.formulaText}</code></p>
@@ -155,11 +149,9 @@ export function SavingSchedule() {
                     ) : null}
                   </div>
                 ) : null}
-              </div>
+              </Fold>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </Screen>
   );
 }

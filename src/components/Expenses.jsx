@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { api } from '../lib/engines';
 import { formatPct, formatPeso, readNumber } from '../lib/format';
 import { loadJSON, removeJSON, saveJSON } from '../lib/storage';
-import { Field } from './ui';
+import { Field, Fold, Screen } from './ui';
 
 const LABELS = {
   food: 'Food',
@@ -108,17 +108,12 @@ export function Expenses() {
   const showAnalytics = entries.length > 0 || plan.daily != null || plan.weekly != null;
 
   return (
-    <section className="section" id="expenses">
-      <div className="wrap">
-        <header className="section-head" data-reveal>
-          <p className="kicker">Expenses</p>
-          <h2>Expense breakdown and analytics</h2>
-          <p className="kicker">Problem</p>
-          <p>
-            Where did today’s allowance go, and how does that spending compare with the plan you actually set? Percentages and ratios are computed from recorded entries.
-          </p>
-        </header>
-        <div className="tool">
+    <Screen
+      id="expenses"
+      kicker="More tools"
+      title="Expenses"
+      problem="Record what you spent, then compare it with the allowance plan you set."
+    >
           {entries.length === 0 && plan.daily == null && plan.weekly == null ? (
             <div className="empty" data-testid="expense-empty">
               <h3>No expenses recorded</h3>
@@ -249,15 +244,13 @@ export function Expenses() {
             </ul>
           </div>
 
-          <div className="explanation">
-            <h3>Explanation</h3>
-            <p>
-              Today is the sum of entries dated {today}. The week runs Monday {summary.weekStart} through Sunday {summary.weekEndNote}. Remaining allowance is planned minus spent. The percent used is spent ÷ planned. The ratio spent : remaining is those two amounts in lowest terms, using cents so a peso fraction does not drift.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <Fold title="Explanation">
+        <h2>Explanation</h2>
+        <p>
+          Today is the sum of entries dated {today}. The week runs Monday {summary.weekStart} through Sunday {summary.weekEndNote}. Remaining is planned minus spent. The percent used is spent ÷ planned. The ratio spent : remaining is those amounts in lowest terms.
+        </p>
+      </Fold>
+    </Screen>
   );
 }
 

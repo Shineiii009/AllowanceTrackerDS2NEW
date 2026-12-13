@@ -19,6 +19,26 @@ export function InfoTip({ label, children }) {
   );
 }
 
+export function Screen({ id, kicker, title, problem, children }) {
+  return (
+    <section className="screen" id={id}>
+      <p className="kicker">{kicker}</p>
+      <h1>{title}</h1>
+      <p className="problem"><span>Problem. </span>{problem}</p>
+      {children}
+    </section>
+  );
+}
+
+export function Fold({ title, children }) {
+  return (
+    <details className="fold">
+      <summary>{title}</summary>
+      <div className="fold-body">{children}</div>
+    </details>
+  );
+}
+
 export function Field({ id, label, hint, tip, children }) {
   return (
     <div className="field">
