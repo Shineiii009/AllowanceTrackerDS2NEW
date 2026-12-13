@@ -24,26 +24,22 @@ function Item({ item, active, onPick }) {
   );
 }
 
-export function Sidebar({ active }) {
+export function TopNav({ active }) {
+  const links = [HOME, ...COURSE, ...EXTRA];
   return (
-    <aside className="side">
-      <a className="brand" href="#/">
-        <Mark />
-        <span>IskoSave</span>
-      </a>
-      <p className="nav-label">Start here</p>
-      <nav aria-label="Course tools">
-        {COURSE.map((item) => (
-          <Item key={item.id} item={item} active={active} />
-        ))}
-      </nav>
-      <p className="nav-label">More tools</p>
-      <nav aria-label="Extra tools">
-        {EXTRA.map((item) => (
-          <Item key={item.id} item={item} active={active} />
-        ))}
-      </nav>
-    </aside>
+    <header className="topnav">
+      <div className="topnav-inner">
+        <a className="brand" href="#/">
+          <Mark />
+          <span>IskoSave</span>
+        </a>
+        <nav className="top-links" aria-label="Primary">
+          {links.map((item) => (
+            <Item key={item.id} item={item} active={active} />
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }
 

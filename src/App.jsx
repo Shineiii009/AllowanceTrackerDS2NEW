@@ -1,6 +1,6 @@
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { useRoute } from './lib/route';
-import { Dock, Sidebar } from './components/Nav';
+import { Dock, TopNav } from './components/Nav';
 import { Home } from './components/Home';
 import { SavingsCalculator } from './components/SavingsCalculator';
 import { BudgetPlanner } from './components/BudgetPlanner';
@@ -29,7 +29,7 @@ export default function App() {
     <Tooltip.Provider delayDuration={200}>
       <a className="skip" href="#main">Skip to content</a>
       <div className="shell">
-        <Sidebar active={route} />
+        <TopNav active={route} />
         <div className="stage">
           <main id="main">
             <View />

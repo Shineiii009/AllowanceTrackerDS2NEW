@@ -5,6 +5,18 @@ import { formatPeso, formatPct, readNumber } from '../lib/format';
 import { loadJSON, removeJSON, saveJSON } from '../lib/storage';
 import { Field, Fold, Screen } from './ui';
 
+function goalDepositLine(baseRaw, stepRaw) {
+  const base = readNumber(baseRaw);
+  const step = readNumber(stepRaw);
+  if (!Number.isFinite(base) || base < 0 || !Number.isFinite(step) || step < 0) return '';
+  const res = api.recursion.runRecursionAndInductionEngine(3, 0, base, step);
+  if (!res.valid) return '';
+  const bits = res.schedule
+    .filter((row) => row.day > 0)
+    .map((row) => `day ${row.day} adds ${formatPeso(row.depositToday)}`);
+  return `Growing plan: ${bits.join(', ')}.`;
+}
+
 const EMPTY = {
   target: '',
   current: '',
@@ -117,23 +129,24 @@ export function GoalTracker() {
                   </Tabs.List>
                 </Tabs.Root>
                 <div className="fields">
-                  <Field id="goal-target" label="Target (₱)" hint="The amount you want saved.">
+                  <Field id="goal-target" label="Amount you want saved" hint="The total you are aiming for.">
                     <input id="goal-target" inputMode="decimal" placeholder="e.g. 275" autoComplete="off" value={fields.target} aria-describedby="goal-target-hint" onChange={(event) => update('target', event.target.value)} />
                   </Field>
-                  <Field id="goal-current" label="Current savings (₱)" hint="What is already set aside. This is not filled in for you.">
+                  <Field id="goal-current" label="Starting savings (S₀)" hint="What you have now. Nothing is filled in until you type it.">
                     <input id="goal-current" inputMode="decimal" placeholder="e.g. 100" autoComplete="off" value={fields.current} aria-describedby="goal-current-hint" onChange={(event) => update('current', event.target.value)} />
                   </Field>
-                  <Field id="goal-flat" label={fields.frequency === 'weekly' ? 'Weekly contribution (₱)' : 'Flat daily contribution (₱)'} hint="Same amount every period. The step d is 0.">
+                  <Field id="goal-flat" label={fields.frequency === 'weekly' ? 'Same amount each week' : 'Same amount each day'} hint="No extra is added later. This deposit stays fixed.">
                     <input id="goal-flat" inputMode="decimal" placeholder="e.g. 20" autoComplete="off" value={fields.flatAmount} aria-describedby="goal-flat-hint" onChange={(event) => update('flatAmount', event.target.value)} />
                   </Field>
                   {fields.frequency === 'daily' ? (
                     <>
-                      <Field id="goal-step-base" label="Step-up base B (₱)" hint="Deposit on day n is B + d·n.">
+                      <Field id="goal-step-base" label="Daily base deposit (B)" hint="The amount you put in every day, before the extra.">
                         <input id="goal-step-base" inputMode="decimal" placeholder="e.g. 20" autoComplete="off" value={fields.stepBase} aria-describedby="goal-step-base-hint" onChange={(event) => update('stepBase', event.target.value)} />
                       </Field>
-                      <Field id="goal-step-d" label="Step-up increment d (₱)" hint="The same d used in the induction formula.">
+                      <Field id="goal-step-d" label="Extra added each day (d)" hint="Day 1 you save B + d, day 2 you save B + 2d, day 3 you save B + 3d.">
                         <input id="goal-step-d" inputMode="decimal" placeholder="e.g. 5" autoComplete="off" value={fields.stepIncrement} aria-describedby="goal-step-d-hint" onChange={(event) => update('stepIncrement', event.target.value)} />
                       </Field>
+                      <p className="meaning">{goalDepositLine(fields.stepBase, fields.stepIncrement)}</p>
                     </>
                   ) : null}
                 </div>

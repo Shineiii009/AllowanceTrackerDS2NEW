@@ -120,14 +120,13 @@ export function BudgetPlanner() {
             <fieldset>
               <legend>Inputs</legend>
               <div className="fields fields-2">
-                <Field id="fcp-allowance" label="Daily allowance (₱)" hint="Pocket money for the day.">
+                <Field id="fcp-allowance" label="Money you have today" hint="Your allowance for one school day.">
                   <input id="fcp-allowance" inputMode="decimal" value={allowance} aria-describedby="fcp-allowance-hint" onChange={(event) => updateMoney('allowance', event.target.value)} />
                 </Field>
                 <Field
                   id="fcp-target"
-                  label="Target daily savings (₱)"
-                  hint="Kept unspent today."
-                  tip="The cap is allowance minus this goal. A routine meets the goal when meal + drink + transport is at most that cap."
+                  label="Amount you want to keep"
+                  hint="Set this aside. You can spend what is left. A routine fits when the meal, drink, and ride cost no more than that leftover."
                 >
                   <input id="fcp-target" inputMode="decimal" value={target} aria-describedby="fcp-target-hint" onChange={(event) => updateMoney('target', event.target.value)} />
                 </Field>

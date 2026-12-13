@@ -65,14 +65,14 @@ export function SavingSchedule() {
               <fieldset>
                 <legend>Inputs</legend>
                 <div className="fields">
-                  <Field id="comb-n" label="School days n" hint="For example, 5 weekdays.">
+                  <Field id="comb-n" label="School days available (n)" hint="Days you could save on, such as 5 weekdays.">
                     <input id="comb-n" inputMode="numeric" value={n} aria-describedby="comb-n-hint" onChange={(event) => update('n', event.target.value)} />
                   </Field>
                   <Field
                     id="comb-r"
-                    label="Saving days r"
-                    hint="Requires 0 ≤ r ≤ n."
-                    tip="If r is greater than n, the algorithm stops. You cannot choose more saving days than days that exist."
+                    label="Days you will save (r)"
+                    hint="How many of those days you pick. The first count ignores order. You cannot pick more days than you have."
+                    tip="If you ask for 7 saving days out of only 5 school days, the calculator stops and explains the limit."
                   >
                     <input id="comb-r" inputMode="numeric" value={r} aria-describedby="comb-r-hint" onChange={(event) => update('r', event.target.value)} />
                   </Field>
@@ -83,10 +83,10 @@ export function SavingSchedule() {
                   Execute
                 </button>
                 <button type="button" className="btn btn-ghost" onClick={() => { setN('5'); setR('3'); execute('5', '3'); }}>
-                  Preset: C(5, 3)
+                  Example: pick 3 days out of 5
                 </button>
                 <button type="button" className="btn btn-danger" onClick={() => { setN('5'); setR('7'); execute('5', '7'); }}>
-                  Test boundary r &gt; n
+                  Try an impossible pick (7 out of 5)
                 </button>
               </div>
             </form>

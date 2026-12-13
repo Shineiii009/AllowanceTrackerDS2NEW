@@ -5,6 +5,26 @@ import { Field, Fold, Screen } from './ui';
 
 const DEFAULTS = { initial: '100', base: '20', step: '5', days: '5' };
 
+function depositPreview(baseRaw, stepRaw, daysRaw) {
+  const base = readNumber(baseRaw);
+  const step = readNumber(stepRaw);
+  const days = readNumber(daysRaw);
+  if (!Number.isFinite(base) || base < 0 || !Number.isFinite(step) || step < 0) {
+    return 'Enter a base deposit and an extra of zero or more to see the first days.';
+  }
+  if (!Number.isInteger(days) || days < 0) {
+    return 'Number of days needs to be a whole number, 0 or more.';
+  }
+  if (days === 0) return 'Day 0 keeps only your starting savings. Nothing is added yet.';
+  const sample = Math.min(days, 3);
+  const res = api.recursion.runRecursionAndInductionEngine(sample, 0, base, step);
+  if (!res.valid) return '';
+  const bits = res.schedule
+    .filter((row) => row.day > 0)
+    .map((row) => `day ${row.day} adds ${formatPeso(row.depositToday)}`);
+  return `With these amounts, ${bits.join(', ')}.`;
+}
+
 function visibleRows(schedule) {
   if (schedule.length <= 25) return schedule.map((row) => ({ type: 'row', row }));
   const items = [];
@@ -75,23 +95,24 @@ export function SavingsCalculator() {
               <fieldset>
                 <legend>Inputs</legend>
                 <div className="fields">
-                  <Field id="rec-initial" label="Initial savings S₀ (₱)" hint="Base case S(0): money already saved.">
+                  <Field id="rec-initial" label="Starting savings (S₀)" hint="Money already saved before day 1. On day 0 this is the whole total.">
                     <input id="rec-initial" inputMode="decimal" value={fields.initial} aria-describedby="rec-initial-hint" onChange={(event) => update('initial', event.target.value)} />
                   </Field>
-                  <Field id="rec-base" label="Fixed daily base B (₱)" hint="Amount set aside every saving day.">
+                  <Field id="rec-base" label="Daily base deposit (B)" hint="The amount you put in every saving day, before any extra.">
                     <input id="rec-base" inputMode="decimal" value={fields.base} aria-describedby="rec-base-hint" onChange={(event) => update('base', event.target.value)} />
                   </Field>
-                  <Field id="rec-step" label="Daily step-up d (₱)" hint="Day n adds an extra d × n.">
+                  <Field id="rec-step" label="Extra added each day (d)" hint="Day 1 you save B + d, day 2 you save B + 2d, day 3 you save B + 3d. With the class numbers that is ₱25, ₱30, ₱35.">
                     <input id="rec-step" inputMode="decimal" value={fields.step} aria-describedby="rec-step-hint" onChange={(event) => update('step', event.target.value)} />
                   </Field>
                   <Field
                     id="rec-days"
-                    label="Number of saving days n"
-                    hint="Whole number, 0 ≤ n ≤ 365."
-                    tip="Day 0 is the base case. The recursive trace calls S(n − 1) down to that day. n above 365 is rejected so the call stack stays safe."
+                    label="Number of days (n)"
+                    hint="How many days the plan runs. Use 0 to check the starting amount only. The trace stops at 365 days."
+                    tip="Day 0 is only your starting savings. Each later day adds the base deposit plus the extra times the day number."
                   >
                     <input id="rec-days" inputMode="numeric" value={fields.days} aria-describedby="rec-days-hint" onChange={(event) => update('days', event.target.value)} />
                   </Field>
+                  <p className="meaning" data-testid="deposit-preview">{depositPreview(fields.base, fields.step, fields.days)}</p>
                 </div>
               </fieldset>
               <div className="actions">
@@ -105,7 +126,7 @@ export function SavingsCalculator() {
                   Preset: n = 0
                 </button>
                 <button type="button" className="btn btn-danger" onClick={() => apply({ ...fields, days: '-3' })}>
-                  Test invalid n = −3
+                  Try a bad number of days (−3)
                 </button>
               </div>
             </form>
