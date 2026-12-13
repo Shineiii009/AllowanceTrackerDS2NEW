@@ -7,10 +7,56 @@
 ---
 
 ## 🚀 1. Quick Start (How to Run the Application)
-Zero installation is required! This web app uses pure **HTML5, CSS3, and Vanilla JavaScript** so every team member and the instructor can run it immediately:
-1. Clone or download this repository.
-2. Double-click **`index.html`** to open it in any web browser (Chrome, Edge, Firefox, Safari).
-3. Enter any student allowance values and click the **`▶ Execute`** buttons!
+
+The calculators are a Vite + React page. The math still lives in plain JavaScript files the team can open and explain. You need Node.js 18 or newer.
+
+**Development**
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173
+
+**Static build on port 8080**
+
+```bash
+npm run build
+npm run preview
+```
+
+Open http://localhost:8080
+
+`npm run preview` serves the `dist/` folder. Any static server works the same way, for example `npx serve dist -p 8080`.
+
+**Tests**
+
+```bash
+npm test
+```
+
+That runs the algorithm checks in `tests/algorithms.test.js` (the five rubric cases, the class-example totals, and the new goal, expense, and quiz helpers).
+
+Double-clicking `index.html` no longer starts the app. The page is bundled as modules, and browsers block those from a `file://` URL. Use one of the commands above.
+
+Enter allowance values and press the **Execute** buttons. Results are computed when you do that. They are not stored answers.
+
+### Stack
+
+The page uses **Vite + React**, **Radix UI** (tooltips, tabs, and dialogs), **Lucide** icons, and **GSAP** with ScrollTrigger. Radix only ships as React components, so this was the smallest way to use it without rewriting the math.
+
+`js/recursion_induction.js`, `js/combinatorics.js`, and `js/test_cases.js` are imported unchanged. React only displays what those functions return.
+
+A 3D scene was not added. A spinning object would not make the induction proof, the 27 routines, or the test table any clearer, and WebGL is extra weight on a class laptop. The hero is an SVG chart of the live day-0-to-5 trace. If the browser asks for reduced motion, the counters and scroll effects stay still and the final numbers show immediately.
+
+### Also on the page
+
+These three tools start empty. They save only what you type, in this browser:
+
+- **Goal tracker.** Compares a flat deposit with the step-up series. Both totals use the closed form from `js/recursion_induction.js`.
+- **Expenses.** Food, transportation, school supplies, and other. Daily and weekly totals, percent of plan, and a spent-to-remaining ratio.
+- **Challenges.** Daily question and a short quiz. The correct answer is computed by the engines when the question is built. XP, badges, and the streak change only after a real correct answer.
 
 ---
 
@@ -31,7 +77,7 @@ We designed the repository using **Agile Scrum** with **5 modular files** so all
 
 | Member | Agile Role & Feature Branch | File Owned | Presentation Responsibility |
 | :--- | :--- | :--- | :--- |
-| **1. Sydney** | **Scrum Master & UI/UX Lead**<br>Branch: `feature/sydney-ui-controller` | [`index.html`](index.html), [`css/styles.css`](css/styles.css), [`js/app.js`](js/app.js) | Introduce the real-world student allowance problem & demonstrate the live user interface. |
+| **1. Sydney** | **Scrum Master & UI/UX Lead**<br>Branch: `feature/sydney-ui-controller` | [`index.html`](index.html), [`src/`](src/) | Introduce the real-world student allowance problem and demonstrate the live user interface. |
 | **2. Edizon** | **Recursion & Induction Algorithm Lead**<br>Branch: `feature/edizon-recursion-induction` | [`js/recursion_induction.js`](js/recursion_induction.js) | Explain the Recursive Definition $S(n) = S(n-1) + B + dn$ and the Mathematical Induction proof. |
 | **3. Ashley** | **Combinatorics & Counting Principle Lead**<br>Branch: `feature/ashley-combinatorics-fcp` | [`js/combinatorics.js`](js/combinatorics.js) | Explain the Fundamental Counting Principle ($m \times d \times t$) and Combinations $C(n,r)$ / Permutations $P(n,r)$. |
 | **4. Edgel** | **QA Engineer & Test Cases Lead**<br>Branch: `feature/edgel-testing-validation` | [`js/test_cases.js`](js/test_cases.js) | Demonstrate the 5 Official Test Cases (Valid, Different, Minimum $n=0$, Large $n=100$, and Boundary $r > n$). |

@@ -15,7 +15,7 @@ As **PUPians (Iskolar ng Bayan)**, we receive a limited daily or weekly allowanc
 2. **Drinks/Snacks** (e.g., *Refillable Tumbler Water* for ₱0, *Lagoon Palamig/Buko Juice* for ₱20, or *Teresa Iced Coffee* for ₱45)
 3. **Commute / Transport** (e.g., *Walk from Dorm/Teresa* for ₱0, *Stop & Shop Jeepney Roundtrip* for ₱26, or *LRT-2 Pureza + Tricycle* for ₱50)
 
-We built a simple web app using **pure HTML, CSS, and Vanilla JavaScript** (no complicated frameworks!) that uses **4 Discrete Structures 2 lessons** to help a PUP student plan and **mathematically prove** their allowance savings growth:
+The interface is a Vite + React page (see the Quick Start in [`README.md`](README.md): `npm install`, then `npm run dev`). The four Discrete Structures 2 lessons still live in plain JavaScript modules you can open and explain. Those modules are what prove the allowance savings growth:
 
 ---
 
