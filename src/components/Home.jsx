@@ -168,7 +168,6 @@ export function Home() {
             <a className="btn btn-primary" href="#/savings">Start Saving</a>
             <a className="btn btn-ghost" href="#start-here">Explore Features</a>
           </div>
-          <p className="byline">Sydney, Edizon, Ashley, Edgel, and Krylle</p>
         </div>
         <div className="chart-card">
           <p className="kicker">Class example · 5 days</p>
