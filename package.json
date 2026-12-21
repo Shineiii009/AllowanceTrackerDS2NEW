@@ -1,0 +1,26 @@
+{
+  "name": "iskosave",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "vite --host --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host --port 8080",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.2.8",
+    "@fontsource/fraunces": "^5.2.8",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.2",
+    "vite": "^6.3.5"
+  }
+}

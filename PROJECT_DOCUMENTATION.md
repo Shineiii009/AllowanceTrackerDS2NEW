@@ -51,9 +51,11 @@ College and high school students receive a limited daily or weekly school allowa
 - Includes a built-in automated test runner verifying the 5 required rubric test cases.
 
 ### Limitations
-- The application is a client-side static web application (HTML/CSS/JS) and does not connect to live bank accounts or external payment APIs.
-- Recursive depth is capped at $n = 365$ days (1 full year) to prevent browser call-stack overflow and keep the day-by-day table readable.
-- Daily spending categories are modeled using three primary student expense groups (Meal, Drink, Transport).
+- The application runs in the browser. It does not connect to live bank accounts or external payment APIs.
+- The interface is built with Vite and React. The algorithm files remain plain JavaScript. Run it with `npm install` and `npm run dev`, or `npm run build` then `npm run preview` on port 8080. Opening `index.html` directly from the file system does not work.
+- Goal, expense, and challenge data are stored in `localStorage` on the device. There is no account and no server.
+- Recursive depth is capped at $n = 365$ days (1 full year) to prevent browser call-stack overflow and keep the day-by-day table readable. Longer goal projections use the already-proved closed form.
+- Daily spending categories for the counting demo are three groups (Meal, Drink, Transport). The expense tracker adds school supplies and other.
 
 ---
 
@@ -196,16 +198,20 @@ Our application UI strictly fulfills all 6 Minimum UI Requirements from Section 
 5. **Results Section:** Highlighted metric cards and step-by-step tables displaying computed outputs.
 6. **Explanation Section:** Dynamic formula boxes showing the exact mathematical substitution and induction proof steps for the user's current inputs.
 
-*(Tip for PDF Submission: Take a screenshot of the browser window after opening `index.html` and paste it here before exporting to PDF!)*
+The same six parts are on each calculator: a title, a problem statement, inputs, an Execute button, results, and an explanation. Screenshots for the PDF should be taken from `npm run dev` (http://localhost:5173) or from `npm run preview` (http://localhost:8080).
 
 ---
 
 ## 12. Source Code (Key Excerpts)
-Full source code is organized in modular JavaScript files:
+The mathematical source of truth is still the plain JavaScript modules:
 - `js/recursion_induction.js` (Recursive Definitions & Mathematical Induction)
 - `js/combinatorics.js` (Fundamental Counting Principle, Combinations & Permutations)
 - `js/test_cases.js` (Automated 5 Test Cases Validator)
-- `js/app.js` (DOM Event Controller)
+
+The page that presents those results is under `src/` (Vite + React). New helpers that call the modules, rather than replacing them:
+- `js/goal_projection.js` (finds the smallest n such that the closed form reaches a target)
+- `js/expense_analytics.js` (sums recorded expenses, percentages, and ratios)
+- `js/literacy.js` (builds quiz answers by calling the engines)
 
 ---
 
@@ -237,9 +243,9 @@ Full source code is organized in modular JavaScript files:
 5. **What makes your solution useful or better than doing the task manually?**  
    Manually listing $3 \times 3 \times 3 = 27$ daily spending combinations, computing 100 recursive steps, or calculating $C(30, 15) = 155,117,520$ schedules by hand is tedious and error-prone. Our algorithms compute and verify them in milliseconds.
 6. **What are the limitations of your application?**  
-   It currently operates locally in the browser without persistent cloud database accounts or automatic inflation/interest adjustments.
+   It runs locally in the browser. Goals, expenses, and challenge progress stay in `localStorage` on that device. It does not adjust for inflation or interest, and it does not sync across phones.
 7. **How can your system be improved or expanded in the future?**  
-   We can add `localStorage` or Firebase database persistence to track actual daily check-ins, support compound interest recurrences $S(n) = (1 + i)S(n-1) + B$, and export personal weekly budget PDFs.
+   A shared account could sync the local goal and expense logs. The recurrence could grow to compound interest, $S(n) = (1 + i)S(n-1) + B$, and the week could export as a PDF.
 
 ---
 
